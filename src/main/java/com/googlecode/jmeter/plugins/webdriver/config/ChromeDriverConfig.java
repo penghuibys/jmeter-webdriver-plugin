@@ -26,7 +26,6 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
     private static final String ANDROID_ENABLED = "ChromeDriverConfig.android_enabled";
     private static final String HEADLESS_ENABLED = "ChromeDriverConfig.headless_enabled";
     private static final String INSECURECERTS_ENABLED = "ChromeDriverConfig.insecurecerts_enabled";
-    private static final String NO_SANDBOX_ENABLED = "ChromeDriverConfig.nosandbox_enabled";
     private static final Map<String, ChromeDriverService> services = new ConcurrentHashMap<String, ChromeDriverService>();
 
     public void setChromeDriverPath(String path) {
@@ -54,16 +53,8 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
             }
             if (isHeadlessEnabled()) {
                 chromeOptions.addArguments("--headless");
+
             }
-            if (isNoSandboxEnabled()) {
-                chromeOptions.addArguments("--no-sandbox");
-            }
-            chromeOptions.addArguments("--allow-running-insecure-content");
-            chromeOptions.addArguments("--ignore-urlfetcher-cert-requests");
-            chromeOptions.addArguments("--ignore-certificate-errors");
-            chromeOptions.addArguments("--disable-dev-shm-usage");
-            chromeOptions.addArguments("--allow-insecure-localhost");
-            chromeOptions.addArguments("--allow-insecure-localhost");
             capabilities.setCapability(ChromeOptions.CAPABILITY, chromeOptions);
         }
 	if(isInsecureCertsEnabled()) {
@@ -120,10 +111,6 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
         return getPropertyAsBoolean(HEADLESS_ENABLED);
     }
 
-    public boolean isNoSandboxEnabled() {
-        return getPropertyAsBoolean(NO_SANDBOX_ENABLED);
-    }
-
     public void setHeadlessEnabled(boolean enabled) {
         setProperty(HEADLESS_ENABLED, enabled);
     }
@@ -134,9 +121,5 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
 
     public void setInsecureCertsEnabled(boolean enabled) {
         setProperty(INSECURECERTS_ENABLED, enabled);
-    }
-
-    public void setNoSandboxEnabled(boolean enabled) {
-        setProperty(NO_SANDBOX_ENABLED, enabled);
     }
 }

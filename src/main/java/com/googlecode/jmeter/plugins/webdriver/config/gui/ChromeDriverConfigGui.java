@@ -15,7 +15,6 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
     JCheckBox androidEnabled;
     private JCheckBox headlessEnabled;
     private JCheckBox insecureCertsEnabled;
-    private JCheckBox noSandboxEnabled;
 
     @Override
     public String getStaticLabel() {
@@ -36,7 +35,6 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
             androidEnabled.setSelected(config.isAndroidEnabled());
             getHeadlessEnabled().setSelected(config.isHeadlessEnabled());
             getInsecureCertsEnabled().setSelected(config.isInsecureCertsEnabled());
-            getNoSandboEnabled().setSelected(config.isNoSandboxEnabled());
         }
     }
 
@@ -56,7 +54,6 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
             config.setAndroidEnabled(androidEnabled.isSelected());
             config.setHeadlessEnabled(getHeadlessEnabled().isSelected());
             config.setInsecureCertsEnabled(getInsecureCertsEnabled().isSelected());
-            config.setNoSandboxEnabled(getNoSandboEnabled().isSelected());
         }
     }
 
@@ -67,7 +64,6 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
         androidEnabled.setSelected(false);
         getHeadlessEnabled().setSelected(false);
         getInsecureCertsEnabled().setSelected(false);
-        getNoSandboEnabled().setSelected(false);
     }
 
     @Override
@@ -103,9 +99,6 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
 
         insecureCertsEnabled = new JCheckBox("Allow Insecure Certs");
         browserPanel.add(getInsecureCertsEnabled());
-
-        noSandboxEnabled = new JCheckBox("No sandbox");
-        browserPanel.add(getNoSandboEnabled());
         return browserPanel;
     }
 
@@ -125,9 +118,5 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
     
     public JCheckBox getInsecureCertsEnabled() {
         return insecureCertsEnabled;
-    }
-
-    public JCheckBox getNoSandboEnabled() {
-        return noSandboxEnabled;
     }
 }
