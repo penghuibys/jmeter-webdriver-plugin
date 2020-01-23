@@ -132,9 +132,9 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
         JLabel label = new JLabel("Chrome options:");
         panel.add(label);
 
-        additionalChromeOptions = new JTextArea();
+        additionalChromeOptions = new JTextArea(10, 5);
         additionalChromeOptions.setText("");
-        additionalChromeOptions.setEnabled(false);
+        additionalChromeOptions.setEnabled(true);
         panel.add(additionalChromeOptions);
 
         return panel;
