@@ -25,7 +25,7 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
     private static final String ANDROID_ENABLED = "ChromeDriverConfig.android_enabled";
     private static final String HEADLESS_ENABLED = "ChromeDriverConfig.headless_enabled";
     private static final String INSECURECERTS_ENABLED = "ChromeDriverConfig.insecurecerts_enabled";
-    private static final String ADDITIONAL_CHROMEOPTIONS = "WebDriverConfig.additioal_chromeOptions";
+    private static final String ADDITIONAL_CHROMEOPTIONS = "ChromeDriverConfig.additioal_chromeOptions";
     private static final Map<String, ChromeDriverService> services = new ConcurrentHashMap<String, ChromeDriverService>();
 
 
@@ -34,6 +34,7 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
     private static final String IGNORE_CERTIFICATE_ERRORS = "--ignore-certificate-errors";
     private static final String DISABLE_DEV_SHM_USAGE = "--disable-dev-shm-usage";
     private static final String NO_SANDBOX = "--no-sandbox";
+    private static final String DISABLE_SETUID_SANDBOX ="--disable-setuid-sandbox";
     private static final String ALLOW_INSECURE_LOCALHOST = "--allow-insecure-localhost";
     private static final String DISABLE_WEB_SECURITY = "--disable-web-security";
     private static final String WINDOW_SIZE = "--window-size=1920,1080";
@@ -85,7 +86,9 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
             chromeOptions.addArguments(DISABLE_DEV_SHM_USAGE);
         } else if (options.contains(NO_SANDBOX)) {
             chromeOptions.addArguments(NO_SANDBOX);
-        } else if (options.contains(ALLOW_INSECURE_LOCALHOST)) {
+        } else if (options.contains(DISABLE_SETUID_SANDBOX)) {
+            chromeOptions.addArguments(DISABLE_SETUID_SANDBOX);
+        }  else if (options.contains(ALLOW_INSECURE_LOCALHOST)) {
             chromeOptions.addArguments(ALLOW_INSECURE_LOCALHOST);
         } else if (options.contains(DISABLE_WEB_SECURITY)) {
             chromeOptions.addArguments(DISABLE_WEB_SECURITY);
