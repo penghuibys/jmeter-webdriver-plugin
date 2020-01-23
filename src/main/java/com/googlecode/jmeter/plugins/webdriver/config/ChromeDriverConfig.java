@@ -41,7 +41,6 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
     private static final String NO_SANDBOX = "--no-sandbox";
     private static final String ALLOW_INSECURE_LOCALHOST = "--allow-insecure-localhost";
     private static final String DISABLE_WEB_SECURITY = "--disable-web-security";
-    private static final String WINDOW_SIZE = "--window-size=";
 
     public void setChromeDriverPath(String path) {
         setProperty(CHROME_SERVICE_PATH, path);
@@ -73,7 +72,7 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
         }
         String windowSizeChromeOptions = getWindowSizeChromeOptions();
         if (!windowSizeChromeOptions.equals("")) {
-            chromeOptions.addArguments(WINDOW_SIZE + windowSizeChromeOptions.split(WINDOW_SIZE)[1]);
+            chromeOptions.addArguments(windowSizeChromeOptions);
         }
         if (isAllowRunningInSecureContentEnabled()) {
             chromeOptions.addArguments(ALLOW_RUNNING_INSECURE_CONTENT);
