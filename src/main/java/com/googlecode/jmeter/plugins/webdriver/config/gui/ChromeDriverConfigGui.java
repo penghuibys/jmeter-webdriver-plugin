@@ -128,7 +128,7 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
     }
 
     private JPanel createAdditionalChromeOptional() {
-        JPanel panel = new VerticalPanel();
+        JPanel panel = new HorizontalPanel();
         JLabel label = new JLabel("Chrome options:");
         panel.add(label);
 
