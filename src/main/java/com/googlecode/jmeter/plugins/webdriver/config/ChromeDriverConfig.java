@@ -25,7 +25,7 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
     private static final String ANDROID_ENABLED = "ChromeDriverConfig.android_enabled";
     private static final String HEADLESS_ENABLED = "ChromeDriverConfig.headless_enabled";
     private static final String INSECURECERTS_ENABLED = "ChromeDriverConfig.insecurecerts_enabled";
-    private static final String ADDITIONAL_CHROMEOPTIONS = "ChromeDriverConfig.additioal_chromeOptions";
+    private static final String ADDITIONAL_CHROMEOPTIONS = "ChromeDriverConfig.additional_chromeOptions";
     private static final Map<String, ChromeDriverService> services = new ConcurrentHashMap<String, ChromeDriverService>();
 
 
@@ -37,7 +37,7 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
     private static final String DISABLE_SETUID_SANDBOX ="--disable-setuid-sandbox";
     private static final String ALLOW_INSECURE_LOCALHOST = "--allow-insecure-localhost";
     private static final String DISABLE_WEB_SECURITY = "--disable-web-security";
-    private static final String WINDOW_SIZE = "--window-size=1920,1080";
+    private static final String WINDOW_SIZE = "--window-size=";
 
     public void setChromeDriverPath(String path) {
         setProperty(CHROME_SERVICE_PATH, path);
@@ -92,6 +92,8 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
             chromeOptions.addArguments(ALLOW_INSECURE_LOCALHOST);
         } else if (options.contains(DISABLE_WEB_SECURITY)) {
             chromeOptions.addArguments(DISABLE_WEB_SECURITY);
+        } else if (options.contains(WINDOW_SIZE)) {
+            chromeOptions.addArguments(WINDOW_SIZE + options.split(WINDOW_SIZE)[1]);
         }
         chromeOptions.addArguments(WINDOW_SIZE); // default to set size 1920,1080
         capabilities.setCapability(ChromeOptions.CAPABILITY, chromeOptions);
