@@ -5,7 +5,6 @@ import kg.apc.jmeter.JMeterPluginsUtils;
 import org.apache.jmeter.gui.util.HorizontalPanel;
 import org.apache.jmeter.gui.util.VerticalPanel;
 import org.apache.jmeter.testelement.TestElement;
-
 import javax.swing.*;
 
 public class ChromeDriverConfigGui extends WebDriverConfigGui {
@@ -15,6 +14,7 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
     JCheckBox androidEnabled;
     private JCheckBox headlessEnabled;
     private JCheckBox insecureCertsEnabled;
+    private JTextArea additionalChromeOptions;
 
     @Override
     public String getStaticLabel() {
@@ -35,6 +35,7 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
             androidEnabled.setSelected(config.isAndroidEnabled());
             getHeadlessEnabled().setSelected(config.isHeadlessEnabled());
             getInsecureCertsEnabled().setSelected(config.isInsecureCertsEnabled());
+            additionalChromeOptions.setText(config.getAdditionalChromeOptions());
         }
     }
 
@@ -54,6 +55,7 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
             config.setAndroidEnabled(androidEnabled.isSelected());
             config.setHeadlessEnabled(getHeadlessEnabled().isSelected());
             config.setInsecureCertsEnabled(getInsecureCertsEnabled().isSelected());
+            config.setAdditionalChromeOptions(additionalChromeOptions.getText());
         }
     }
 
@@ -64,6 +66,7 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
         androidEnabled.setSelected(false);
         getHeadlessEnabled().setSelected(false);
         getInsecureCertsEnabled().setSelected(false);
+        additionalChromeOptions.setText("hello");
     }
 
     @Override
@@ -99,6 +102,9 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
 
         insecureCertsEnabled = new JCheckBox("Allow Insecure Certs");
         browserPanel.add(getInsecureCertsEnabled());
+
+        additionalChromeOptions = new JTextArea("Chrome options");
+        browserPanel.add(additionalChromeOptions);
         return browserPanel;
     }
 

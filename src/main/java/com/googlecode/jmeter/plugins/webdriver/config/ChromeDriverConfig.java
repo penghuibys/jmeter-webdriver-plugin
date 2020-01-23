@@ -13,7 +13,6 @@ import org.openqa.selenium.logging.LogType;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
@@ -26,7 +25,18 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
     private static final String ANDROID_ENABLED = "ChromeDriverConfig.android_enabled";
     private static final String HEADLESS_ENABLED = "ChromeDriverConfig.headless_enabled";
     private static final String INSECURECERTS_ENABLED = "ChromeDriverConfig.insecurecerts_enabled";
+    private static final String ADDITIONAL_CHROMEOPTIONS = "WebDriverConfig.additioal_chromeOptions";
     private static final Map<String, ChromeDriverService> services = new ConcurrentHashMap<String, ChromeDriverService>();
+
+
+    private static final String ALLOW_RUNNING_INSECURE_CONTENT = "--allow-running-insecure-content";
+    private static final String IGNORE_URLFETCHER_CERT_REQUESTS = "--ignore-urlfetcher-cert-requests";
+    private static final String IGNORE_CERTIFICATE_ERRORS = "--ignore-certificate-errors";
+    private static final String DISABLE_DEV_SHM_USAGE = "--disable-dev-shm-usage";
+    private static final String NO_SANDBOX = "--no-sandbox";
+    private static final String ALLOW_INSECURE_LOCALHOST = "--allow-insecure-localhost";
+    private static final String DISABLE_WEB_SECURITY = "--disable-web-security";
+    private static final String WINDOW_SIZE = "--window-size=1920,1080";
 
     public void setChromeDriverPath(String path) {
         setProperty(CHROME_SERVICE_PATH, path);
@@ -36,18 +46,26 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
         return getPropertyAsString(CHROME_SERVICE_PATH);
     }
 
+    public void setAdditionalChromeOptions(String options) {
+        setProperty(ADDITIONAL_CHROMEOPTIONS, options);
+    }
+
+    public String getAdditionalChromeOptions() {
+        return getPropertyAsString(ADDITIONAL_CHROMEOPTIONS);
+    }
+
     Capabilities createCapabilities() {
         DesiredCapabilities capabilities = new DesiredCapabilities();
         capabilities.setCapability(CapabilityType.PROXY, createProxy());
         LoggingPreferences logPrefs = new LoggingPreferences();
 		logPrefs.enable(LogType.BROWSER, Level.ALL);
 		capabilities.setCapability(CapabilityType.LOGGING_PREFS, logPrefs);
-        
 
+        ChromeOptions chromeOptions = new ChromeOptions();
         if(isAndroidEnabled() || isHeadlessEnabled()) {
             //Map<String, String> chromeOptions = new HashMap<String, String>();
             //chromeOptions.put("androidPackage", "com.android.chrome");
-            ChromeOptions chromeOptions = new ChromeOptions();
+
             if (isAndroidEnabled()) {
                 chromeOptions.setExperimentalOption("androidPackage", "com.android.chrome");
             }
@@ -55,8 +73,25 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
                 chromeOptions.addArguments("--headless");
 
             }
-            capabilities.setCapability(ChromeOptions.CAPABILITY, chromeOptions);
         }
+        String options = getAdditionalChromeOptions();
+        if (options.contains(ALLOW_RUNNING_INSECURE_CONTENT)) {
+            chromeOptions.addArguments(ALLOW_RUNNING_INSECURE_CONTENT);
+        } else if (options.contains(IGNORE_URLFETCHER_CERT_REQUESTS)) {
+            chromeOptions.addArguments(IGNORE_URLFETCHER_CERT_REQUESTS);
+        } else if (options.contains(IGNORE_CERTIFICATE_ERRORS)) {
+            chromeOptions.addArguments(IGNORE_CERTIFICATE_ERRORS);
+        } else if (options.contains(DISABLE_DEV_SHM_USAGE)) {
+            chromeOptions.addArguments(DISABLE_DEV_SHM_USAGE);
+        } else if (options.contains(NO_SANDBOX)) {
+            chromeOptions.addArguments(NO_SANDBOX);
+        } else if (options.contains(ALLOW_INSECURE_LOCALHOST)) {
+            chromeOptions.addArguments(ALLOW_INSECURE_LOCALHOST);
+        } else if (options.contains(DISABLE_WEB_SECURITY)) {
+            chromeOptions.addArguments(DISABLE_WEB_SECURITY);
+        }
+        chromeOptions.addArguments(WINDOW_SIZE); // default to set size 1920,1080
+        capabilities.setCapability(ChromeOptions.CAPABILITY, chromeOptions);
 	if(isInsecureCertsEnabled()) {
 	        capabilities.setCapability("acceptInsecureCerts", true);
 	}
