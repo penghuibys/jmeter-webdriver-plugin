@@ -66,7 +66,7 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
         androidEnabled.setSelected(false);
         getHeadlessEnabled().setSelected(false);
         getInsecureCertsEnabled().setSelected(false);
-        additionalChromeOptions.setText("hello");
+        additionalChromeOptions.setText("");
     }
 
     @Override
@@ -103,9 +103,11 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
         insecureCertsEnabled = new JCheckBox("Allow Insecure Certs");
         browserPanel.add(getInsecureCertsEnabled());
 
-        JPanel chromeOptionalPanel = new JPanel();
-        chromeOptionalPanel.add(createAdditionalChromeOptional());
-        browserPanel.add(chromeOptionalPanel);
+        JLabel label = new JLabel("Chrome options:");
+        browserPanel.add(label);
+        additionalChromeOptions = new JTextArea(10, 8);
+        additionalChromeOptions.setText("");
+        browserPanel.add(additionalChromeOptions);
         return browserPanel;
     }
 
@@ -125,18 +127,5 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
     
     public JCheckBox getInsecureCertsEnabled() {
         return insecureCertsEnabled;
-    }
-
-    private JPanel createAdditionalChromeOptional() {
-        JPanel panel = new HorizontalPanel();
-        JLabel label = new JLabel("Chrome options:");
-        panel.add(label);
-
-        additionalChromeOptions = new JTextArea(10, 5);
-        additionalChromeOptions.setText("");
-        additionalChromeOptions.setEnabled(true);
-        panel.add(additionalChromeOptions);
-
-        return panel;
     }
 }
