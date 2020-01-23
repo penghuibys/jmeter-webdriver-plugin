@@ -95,7 +95,6 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
         } else if (options.contains(WINDOW_SIZE)) {
             chromeOptions.addArguments(WINDOW_SIZE + options.split(WINDOW_SIZE)[1]);
         }
-        chromeOptions.addArguments(WINDOW_SIZE); // default to set size 1920,1080
         capabilities.setCapability(ChromeOptions.CAPABILITY, chromeOptions);
 	if(isInsecureCertsEnabled()) {
 	        capabilities.setCapability("acceptInsecureCerts", true);
