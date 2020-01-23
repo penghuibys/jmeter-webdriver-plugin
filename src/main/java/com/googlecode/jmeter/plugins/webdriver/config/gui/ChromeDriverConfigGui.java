@@ -14,7 +14,14 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
     JCheckBox androidEnabled;
     private JCheckBox headlessEnabled;
     private JCheckBox insecureCertsEnabled;
-    private JTextArea additionalChromeOptions;
+    private JTextArea windowSize;
+    private JCheckBox isAllowRunningInsecureContentEnabled;
+    private JCheckBox isIgnoreUrlfetcherCertRequestsEnabled;
+    private JCheckBox isIgnoreCertificateErrorsEnabled;
+    private JCheckBox isDisableDevShmUsageEnabled;
+    private JCheckBox isNoSandboxEnabled;
+    private JCheckBox isAllowInsecureLocalhostEnabled;
+    private JCheckBox isDisableWebSecurityEnabled;
 
     @Override
     public String getStaticLabel() {
@@ -35,7 +42,14 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
             androidEnabled.setSelected(config.isAndroidEnabled());
             getHeadlessEnabled().setSelected(config.isHeadlessEnabled());
             getInsecureCertsEnabled().setSelected(config.isInsecureCertsEnabled());
-            additionalChromeOptions.setText(config.getAdditionalChromeOptions());
+            windowSize.setText(config.getWindowSizeChromeOptions());
+            isAllowRunningInsecureContentEnabled.setSelected(config.isAllowRunningInSecureContentEnabled());
+            isIgnoreUrlfetcherCertRequestsEnabled.setSelected(config.isIgnoreUrlfetcherCertRequestsEnabled());
+            isIgnoreCertificateErrorsEnabled.setSelected(config.isIgnoreCertificateErrorsEnabled());
+            isDisableDevShmUsageEnabled.setSelected(config.isDisableDevShmUsageEnabled());
+            isNoSandboxEnabled.setSelected(config.isNoSandboxEnabled());
+            isAllowInsecureLocalhostEnabled.setSelected(config.isAllowInsecureLocalhostEnabled());
+            isDisableWebSecurityEnabled.setSelected(config.isDisableWebSecurityEnabled());
         }
     }
 
@@ -55,7 +69,14 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
             config.setAndroidEnabled(androidEnabled.isSelected());
             config.setHeadlessEnabled(getHeadlessEnabled().isSelected());
             config.setInsecureCertsEnabled(getInsecureCertsEnabled().isSelected());
-            config.setAdditionalChromeOptions(additionalChromeOptions.getText());
+            config.setWindowSizeChromeOptions(windowSize.getText());
+            config.setAllowRunningInSecureContentEnabled(isAllowRunningInsecureContentEnabled.isSelected());
+            config.setIgnoreUrlfetcherCertRequestsEnabled(isIgnoreUrlfetcherCertRequestsEnabled.isSelected());
+            config.setIgnoreCertificateErrorsEnabled(isIgnoreCertificateErrorsEnabled.isSelected());
+            config.setDisableDevShmUsageEnabled(isDisableDevShmUsageEnabled.isSelected());
+            config.setNoSandboxEnabled(isNoSandboxEnabled.isSelected());
+            config.setAllowInsecureLocalhostEnabled(isAllowInsecureLocalhostEnabled.isSelected());
+            config.setDisableWebSecurityEnabled(isDisableWebSecurityEnabled.isSelected());
         }
     }
 
@@ -66,7 +87,14 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
         androidEnabled.setSelected(false);
         getHeadlessEnabled().setSelected(false);
         getInsecureCertsEnabled().setSelected(false);
-        additionalChromeOptions.setText("");
+        windowSize.setText("");
+        isAllowRunningInsecureContentEnabled.setSelected(true);
+        isIgnoreUrlfetcherCertRequestsEnabled.setSelected(true);
+        isIgnoreCertificateErrorsEnabled.setSelected(true);
+        isDisableDevShmUsageEnabled.setSelected(true);
+        isNoSandboxEnabled.setSelected(true);
+        isAllowInsecureLocalhostEnabled.setSelected(true);
+        isDisableWebSecurityEnabled.setSelected(true);
     }
 
     @Override
@@ -103,11 +131,37 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
         insecureCertsEnabled = new JCheckBox("Allow Insecure Certs");
         browserPanel.add(getInsecureCertsEnabled());
 
-        JLabel label = new JLabel("Chrome options:");
+        JLabel label = new JLabel("Chrome options");
         browserPanel.add(label);
-        additionalChromeOptions = new JTextArea(10,2);
-        additionalChromeOptions.setText("");
-        browserPanel.add(additionalChromeOptions);
+        isAllowRunningInsecureContentEnabled = new JCheckBox("--allow-running-insecure-content");
+        browserPanel.add(isAllowRunningInsecureContentEnabled);
+
+        isIgnoreUrlfetcherCertRequestsEnabled = new JCheckBox("--ignore-urlfetcher-cert-requests");
+        browserPanel.add(isIgnoreUrlfetcherCertRequestsEnabled);
+
+        isIgnoreCertificateErrorsEnabled = new JCheckBox("--ignore-certificate-errors");
+        browserPanel.add(isIgnoreCertificateErrorsEnabled);
+
+        isDisableDevShmUsageEnabled = new JCheckBox("--disable-dev-shm-usage");
+        browserPanel.add(isDisableDevShmUsageEnabled);
+
+        isNoSandboxEnabled = new JCheckBox("--no-sandbox");
+        browserPanel.add(isNoSandboxEnabled);
+
+        isAllowInsecureLocalhostEnabled = new JCheckBox("--allow-insecure-localhost");
+        browserPanel.add(isAllowInsecureLocalhostEnabled);
+
+        isDisableWebSecurityEnabled = new JCheckBox("--disable-web-security");
+        browserPanel.add(isDisableWebSecurityEnabled);
+
+        final JPanel windowSizePanel = new HorizontalPanel();
+        final JLabel windowSizeLabel = new JLabel("window size:");
+        windowSizePanel.add(windowSizeLabel);
+        windowSize = new JTextArea();
+        windowSize.setText("");
+        windowSizePanel.add(windowSize);
+        browserPanel.add(windowSizePanel);
+
         return browserPanel;
     }
 

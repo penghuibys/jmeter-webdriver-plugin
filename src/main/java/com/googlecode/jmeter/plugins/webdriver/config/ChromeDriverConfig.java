@@ -25,16 +25,20 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
     private static final String ANDROID_ENABLED = "ChromeDriverConfig.android_enabled";
     private static final String HEADLESS_ENABLED = "ChromeDriverConfig.headless_enabled";
     private static final String INSECURECERTS_ENABLED = "ChromeDriverConfig.insecurecerts_enabled";
-    private static final String ADDITIONAL_CHROMEOPTIONS = "ChromeDriverConfig.additional_chromeOptions";
+    private static final String CHROMEOPTIONS_WINDOWSIZE = "ChromeDriverConfig.windowsize";
+    private static final String CHROMEOPTIONS_NO_ALLOW_RUNNING_INSECURE = "ChromeDriverConfig.no_allow_running_insecure_content";
+    private static final String CHROMEOPTIONS_IGNORE_URLFETCHER_CERT = "ChromeDriverConfig.ignore_urlfetcher_cert_requests";
+    private static final String CHROMEOPTIONS_IGNORE_CERTIFICATE_ERRORS = "ChromeDriverConfig.ignore_certificate_errors";
+    private static final String CHROMEOPTIONS_DISABLE_DEV_SHM_USAGE = "ChromeDriverConfig.disable_dev_shm_usage";
+    private static final String CHROMEOPTIONS_NO_SANDBOX = "ChromeDriverConfig.no_sandbox";
+    private static final String CHROMEOPTIONS_ALLOW_INSECURE_LOCALHOST = "ChromeDriverConfig.allow_insecure_localhost";
     private static final Map<String, ChromeDriverService> services = new ConcurrentHashMap<String, ChromeDriverService>();
-
 
     private static final String ALLOW_RUNNING_INSECURE_CONTENT = "--allow-running-insecure-content";
     private static final String IGNORE_URLFETCHER_CERT_REQUESTS = "--ignore-urlfetcher-cert-requests";
     private static final String IGNORE_CERTIFICATE_ERRORS = "--ignore-certificate-errors";
     private static final String DISABLE_DEV_SHM_USAGE = "--disable-dev-shm-usage";
     private static final String NO_SANDBOX = "--no-sandbox";
-    private static final String DISABLE_SETUID_SANDBOX ="--disable-setuid-sandbox";
     private static final String ALLOW_INSECURE_LOCALHOST = "--allow-insecure-localhost";
     private static final String DISABLE_WEB_SECURITY = "--disable-web-security";
     private static final String WINDOW_SIZE = "--window-size=";
@@ -45,14 +49,6 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
 
     public String getChromeDriverPath() {
         return getPropertyAsString(CHROME_SERVICE_PATH);
-    }
-
-    public void setAdditionalChromeOptions(String options) {
-        setProperty(ADDITIONAL_CHROMEOPTIONS, options);
-    }
-
-    public String getAdditionalChromeOptions() {
-        return getPropertyAsString(ADDITIONAL_CHROMEOPTIONS);
     }
 
     Capabilities createCapabilities() {
@@ -75,30 +71,35 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
 
             }
         }
-        String options = getAdditionalChromeOptions();
-        if (options.contains(ALLOW_RUNNING_INSECURE_CONTENT)) {
+        String windowSizeChromeOptions = getWindowSizeChromeOptions();
+        if (!windowSizeChromeOptions.equals("")) {
+            chromeOptions.addArguments(WINDOW_SIZE + windowSizeChromeOptions.split(WINDOW_SIZE)[1]);
+        }
+        if (isAllowRunningInSecureContentEnabled()) {
             chromeOptions.addArguments(ALLOW_RUNNING_INSECURE_CONTENT);
-        } else if (options.contains(IGNORE_URLFETCHER_CERT_REQUESTS)) {
+        }
+        if (isIgnoreUrlfetcherCertRequestsEnabled()) {
             chromeOptions.addArguments(IGNORE_URLFETCHER_CERT_REQUESTS);
-        } else if (options.contains(IGNORE_CERTIFICATE_ERRORS)) {
+        }
+        if (isIgnoreCertificateErrorsEnabled()) {
             chromeOptions.addArguments(IGNORE_CERTIFICATE_ERRORS);
-        } else if (options.contains(DISABLE_DEV_SHM_USAGE)) {
+        }
+        if (isDisableDevShmUsageEnabled()) {
             chromeOptions.addArguments(DISABLE_DEV_SHM_USAGE);
-        } else if (options.contains(NO_SANDBOX)) {
+        }
+        if (isNoSandboxEnabled()) {
             chromeOptions.addArguments(NO_SANDBOX);
-        } else if (options.contains(DISABLE_SETUID_SANDBOX)) {
-            chromeOptions.addArguments(DISABLE_SETUID_SANDBOX);
-        }  else if (options.contains(ALLOW_INSECURE_LOCALHOST)) {
+        }
+        if (isAllowInsecureLocalhostEnabled()) {
             chromeOptions.addArguments(ALLOW_INSECURE_LOCALHOST);
-        } else if (options.contains(DISABLE_WEB_SECURITY)) {
+        }
+        if (isDisableWebSecurityEnabled()) {
             chromeOptions.addArguments(DISABLE_WEB_SECURITY);
-        } else if (options.contains(WINDOW_SIZE)) {
-            chromeOptions.addArguments(WINDOW_SIZE + options.split(WINDOW_SIZE)[1]);
         }
         capabilities.setCapability(ChromeOptions.CAPABILITY, chromeOptions);
-	if(isInsecureCertsEnabled()) {
-	        capabilities.setCapability("acceptInsecureCerts", true);
-	}
+        if(isInsecureCertsEnabled()) {
+            capabilities.setCapability("acceptInsecureCerts", true);
+        }
 
         return capabilities;
     }
@@ -160,5 +161,69 @@ public class ChromeDriverConfig extends WebDriverConfig<ChromeDriver> {
 
     public void setInsecureCertsEnabled(boolean enabled) {
         setProperty(INSECURECERTS_ENABLED, enabled);
+    }
+
+    public void setWindowSizeChromeOptions(String options) {
+        setProperty(CHROMEOPTIONS_WINDOWSIZE, options);
+    }
+
+    public String getWindowSizeChromeOptions() {
+        return getPropertyAsString(CHROMEOPTIONS_WINDOWSIZE);
+    }
+
+    public boolean isAllowRunningInSecureContentEnabled() {
+        return getPropertyAsBoolean(CHROMEOPTIONS_NO_ALLOW_RUNNING_INSECURE);
+    }
+
+    public void setAllowRunningInSecureContentEnabled(boolean enabled) {
+        setProperty(CHROMEOPTIONS_NO_ALLOW_RUNNING_INSECURE, enabled);
+    }
+
+    public boolean isIgnoreUrlfetcherCertRequestsEnabled() {
+        return getPropertyAsBoolean(CHROMEOPTIONS_IGNORE_URLFETCHER_CERT);
+    }
+
+    public void setIgnoreUrlfetcherCertRequestsEnabled(boolean enabled) {
+        setProperty(CHROMEOPTIONS_IGNORE_URLFETCHER_CERT, enabled);
+    }
+
+    public boolean isIgnoreCertificateErrorsEnabled() {
+        return getPropertyAsBoolean(CHROMEOPTIONS_IGNORE_CERTIFICATE_ERRORS);
+    }
+
+    public void setIgnoreCertificateErrorsEnabled(boolean enabled) {
+        setProperty(CHROMEOPTIONS_IGNORE_CERTIFICATE_ERRORS, enabled);
+    }
+
+    public boolean isDisableDevShmUsageEnabled() {
+        return getPropertyAsBoolean(CHROMEOPTIONS_DISABLE_DEV_SHM_USAGE);
+    }
+
+    public void setDisableDevShmUsageEnabled(boolean enabled) {
+        setProperty(CHROMEOPTIONS_DISABLE_DEV_SHM_USAGE, enabled);
+    }
+
+    public boolean isNoSandboxEnabled() {
+        return getPropertyAsBoolean(CHROMEOPTIONS_NO_SANDBOX);
+    }
+
+    public void setNoSandboxEnabled(boolean enabled) {
+        setProperty(CHROMEOPTIONS_NO_SANDBOX, enabled);
+    }
+
+    public boolean isAllowInsecureLocalhostEnabled() {
+        return getPropertyAsBoolean(CHROMEOPTIONS_ALLOW_INSECURE_LOCALHOST);
+    }
+
+    public void setAllowInsecureLocalhostEnabled(boolean enabled) {
+        setProperty(CHROMEOPTIONS_ALLOW_INSECURE_LOCALHOST, enabled);
+    }
+
+    public boolean isDisableWebSecurityEnabled() {
+        return getPropertyAsBoolean(CHROMEOPTIONS_ALLOW_INSECURE_LOCALHOST);
+    }
+
+    public void setDisableWebSecurityEnabled(boolean enabled) {
+        setProperty(CHROMEOPTIONS_ALLOW_INSECURE_LOCALHOST, enabled);
     }
 }
