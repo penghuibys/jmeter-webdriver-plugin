@@ -103,9 +103,6 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
         insecureCertsEnabled = new JCheckBox("Allow Insecure Certs");
         browserPanel.add(getInsecureCertsEnabled());
 
-        additionalChromeOptions = new JTextArea("Chrome options");
-        browserPanel.add(additionalChromeOptions);
-
         JPanel chromeOptionalPanel = new JPanel();
         chromeOptionalPanel.add(createAdditionalChromeOptional());
         browserPanel.add(chromeOptionalPanel);
@@ -138,7 +135,7 @@ public class ChromeDriverConfigGui extends WebDriverConfigGui {
         additionalChromeOptions = new JTextArea();
         additionalChromeOptions.setText("");
         additionalChromeOptions.setEnabled(false);
-        panel.add(noProxyList);
+        panel.add(additionalChromeOptions);
 
         return panel;
     }
